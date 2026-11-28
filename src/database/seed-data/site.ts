@@ -29,7 +29,7 @@ export const site = {
   streetAddress: 'вул. Михайла Бойчука 1/2',
   metro: 'м. Звіринецька',
   geo: { lat: 50.4180562, lng: 30.5494056 },
-  bookingUrl: 'https://helsi.me/doctors/kyiv/ortoped-travmatoloh',
+  bookingUrl: 'https://helsi.me/doctor/818e7d7b-3f4a-435b-9b72-9ac0eb455da6',
   mapsPlaceUrl:
     'https://www.google.com/maps?cid=17542998992710602409',
   mapsRouteUrl: 'https://www.google.com/maps/dir/?api=1&destination=50.4180562,30.5494056',

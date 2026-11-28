@@ -25,7 +25,11 @@ export class PriceItem {
   @Column({ type: 'varchar', length: 240, nullable: true })
   note: string | null;
 
-  /** Пов’язана сторінка послуги (необов’язково) */
+  /** Основна сторінка послуги — посилання з /tsiny (перший елемент serviceSlugs) */
   @Column({ type: 'varchar', length: 80, nullable: true })
   serviceSlug: string | null;
+
+  /** Усі сторінки послуг, у блоці «Вартість» яких показується ця позиція */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  serviceSlugs: string[];
 }

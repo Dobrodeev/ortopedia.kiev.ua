@@ -57,6 +57,18 @@ export class Service {
   @Column({ type: 'jsonb', default: () => "'[]'" })
   benefits: string[];
 
+  /** Методи лікування (4–8) */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  methods: ServiceStep[];
+
+  /** Протипоказання (4–8) */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  contraindications: string[];
+
+  /** Порівняння з альтернативою — лише якщо є реальний пошуковий запит */
+  @Column({ type: 'jsonb', nullable: true })
+  comparison: ServiceStep | null;
+
   @Column({ type: 'text', nullable: true })
   disclaimer: string | null;
 

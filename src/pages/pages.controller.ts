@@ -66,6 +66,22 @@ export class PagesController {
     const others = [...sameCategory, ...rest].slice(0, 3);
     const path = `/poslugy/${slug}`;
 
+    // Блок «Вартість»: консультації (потрібні для будь-якої послуги) + позиції саме цієї послуги
+    const own = data.prices.filter((p) => (p.serviceSlugs ?? []).includes(slug));
+    const consultations = data.prices.filter((p) => !p.serviceSlug && !(p.serviceSlugs ?? []).length && /Консультац/i.test(p.name));
+    const servicePrices = [...own, ...consultations].slice(0, 6);
+    const offers = servicePrices
+      .filter((p) => p.price != null)
+      .map((p) => ({
+        '@type': 'Offer',
+        name: p.name,
+        priceCurrency: 'UAH',
+        ...(p.priceFrom
+          ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'UAH' } }
+          : { price: p.price }),
+        url: this.pages.siteUrl + '/tsiny',
+      }));
+
     res.render(
       'pages/service',
       await this.pages.locals(
@@ -94,6 +110,16 @@ export class PagesController {
             },
             {
               '@context': 'https://schema.org',
+              '@type': 'Service',
+              name: service.title,
+              serviceType: service.menuTitle,
+              url: this.pages.siteUrl + path,
+              provider: { '@id': this.pages.siteUrl + '/#clinic' },
+              areaServed: { '@type': 'City', name: 'Київ' },
+              ...(offers.length ? { offers } : {}),
+            },
+            {
+              '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: service.faqs.map((f) => ({
                 '@type': 'Question',
@@ -103,7 +129,7 @@ export class PagesController {
             },
           ],
         },
-        { service, category, others },
+        { service, category, others, servicePrices },
       ),
     );
   }

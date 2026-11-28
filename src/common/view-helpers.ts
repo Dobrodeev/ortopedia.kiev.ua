@@ -14,5 +14,17 @@ export function registerViewHelpers(partialsDir: string): Promise<void> {
   );
   /** 2026-11-21 → 21.11.2026 */
   hbs.registerHelper('dateUa', (iso: string) => (iso ? String(iso).split('-').reverse().join('.') : ''));
+  /** Іконка Lucide зі спрайта public/icons/lucide.svg: {{licon "stethoscope"}} */
+  hbs.registerHelper('licon', (name: string) => {
+    const id = String(name).replace(/[^a-z0-9-]/g, '');
+    return new hbs.handlebars.SafeString(
+      `<svg class="licon" aria-hidden="true" focusable="false"><use href="/icons/lucide.svg#${id}"></use></svg>`,
+    );
+  });
+  /** Елемент списку «a,b,c» по колу за індексом: {{licon (nth "a,b,c" @index)}} */
+  hbs.registerHelper('nth', (list: string, i: number) => {
+    const items = String(list).split(',');
+    return items[Number(i) % items.length];
+  });
   return new Promise((resolve) => hbs.registerPartials(partialsDir, () => resolve()));
 }

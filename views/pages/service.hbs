@@ -20,10 +20,21 @@
     </div>
   </section>
 
+  <nav class="container" aria-label="Зміст сторінки">
+    <ul class="chips service-toc">
+      <li><a class="chip" href="#problem-title">{{licon "list-checks"}} Показання</a></li>
+      {{#if servicePrices.length}}<li><a class="chip" href="#prices-title">{{licon "wallet"}} Ціни</a></li>{{/if}}
+      <li><a class="chip" href="#process-title">{{licon "route"}} Етапи</a></li>
+      {{#if service.methods.length}}<li><a class="chip" href="#methods-title">{{licon "stethoscope"}} Методи</a></li>{{/if}}
+      {{#if service.contraindications.length}}<li><a class="chip" href="#contra-title">{{licon "shield-alert"}} Протипоказання</a></li>{{/if}}
+      <li><a class="chip" href="#faq-title">{{licon "circle-help"}} FAQ</a></li>
+    </ul>
+  </nav>
+
   <section class="section" aria-labelledby="problem-title">
     <div class="container split">
       <div class="split__text">
-        <h2 class="section__title" id="problem-title">Коли варто звернутися</h2>
+        <h2 class="section__title" id="problem-title"><span class="title-icon">{{licon "list-checks"}}</span>Коли варто звернутися</h2>
         <p>{{service.problem}}</p>
       </div>
       <div class="panel">
@@ -37,10 +48,35 @@
     </div>
   </section>
 
+  {{#if servicePrices.length}}
+  <section class="section" aria-labelledby="prices-title">
+    <div class="container container--narrow">
+      <h2 class="section__title" id="prices-title"><span class="title-icon">{{licon "wallet"}}</span>Вартість</h2>
+      <div class="table-wrap">
+        <table class="price-table">
+          <tbody>
+            {{#each servicePrices}}
+            <tr>
+              <th scope="row">{{name}}{{#if note}}<span class="price-table__note">{{note}}</span>{{/if}}</th>
+              {{#if price}}
+              <td><span class="price-table__price">{{#if priceFrom}}від {{/if}}{{uah price}}</span></td>
+              {{else}}
+              <td><span class="price-table__ask">Вартість уточнюйте у адміністратора</span></td>
+              {{/if}}
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><i class="ph ph-info" aria-hidden="true"></i> Остаточну вартість лікар називає після огляду. <a class="link-arrow" href="/tsiny">Усі ціни {{licon "arrow-right"}}</a></p>
+    </div>
+  </section>
+  {{/if}}
+
   <section class="section section--tint" aria-labelledby="process-title">
     <div class="container">
       <header class="section__head">
-        <h2 class="section__title" id="process-title">Як проходить прийом</h2>
+        <h2 class="section__title" id="process-title"><span class="title-icon">{{licon "route"}}</span>Як проходить прийом</h2>
         <p class="section__subtitle">Консультація, діагностика та початок лікування — за один візит, якщо для цього є показання.</p>
       </header>
       <ol class="steps">
@@ -55,10 +91,27 @@
     </div>
   </section>
 
+  {{#if service.methods.length}}
+  <section class="section" aria-labelledby="methods-title">
+    <div class="container">
+      <h2 class="section__title" id="methods-title"><span class="title-icon">{{licon "stethoscope"}}</span>Методи лікування</h2>
+      <ul class="method-grid">
+        {{#each service.methods}}
+        <li class="method-card">
+          <span class="method-card__icon">{{licon (nth "scan-search,syringe,hand,activity,heart-pulse,bone,dumbbell,stethoscope" @index)}}</span>
+          <h3 class="method-card__title">{{title}}</h3>
+          <p>{{text}}</p>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+  {{/if}}
+
   <section class="section" aria-labelledby="conditions-title">
     <div class="container two-col">
       <div>
-        <h2 class="section__title" id="conditions-title">Які стани лікуємо</h2>
+        <h2 class="section__title" id="conditions-title"><span class="title-icon">{{licon "activity"}}</span>Які стани лікуємо</h2>
         <ul class="tags">
           {{#each service.conditions}}
           <li>{{this}}</li>
@@ -66,7 +119,7 @@
         </ul>
       </div>
       <div>
-        <h2 class="section__title">Переваги підходу</h2>
+        <h2 class="section__title"><span class="title-icon">{{licon "sparkles"}}</span>Переваги підходу</h2>
         <ul class="checklist checklist--compact">
           {{#each service.benefits}}
           <li><i class="ph ph-check-circle" aria-hidden="true"></i> {{this}}</li>
@@ -81,10 +134,32 @@
     {{/if}}
   </section>
 
+  {{#if service.contraindications.length}}
+  <section class="section" aria-labelledby="contra-title">
+    <div class="container {{#if service.comparison}}two-col{{else}}container--narrow{{/if}}">
+      <div class="panel">
+        <h2 class="panel__title" id="contra-title"><span class="title-icon title-icon--warn">{{licon "shield-alert"}}</span>Протипоказання</h2>
+        <ul class="checklist checklist--compact">
+          {{#each service.contraindications}}
+          <li class="licon-item licon-item--warn">{{licon "triangle-alert"}} {{this}}</li>
+          {{/each}}
+        </ul>
+        <p class="note"><i class="ph ph-info" aria-hidden="true"></i> Остаточне рішення приймає лікар після огляду.</p>
+      </div>
+      {{#if service.comparison}}
+      <div>
+        <h2 class="section__title"><span class="title-icon">{{licon "scale"}}</span>{{service.comparison.title}}</h2>
+        <p>{{service.comparison.text}}</p>
+      </div>
+      {{/if}}
+    </div>
+  </section>
+  {{/if}}
+
   <section class="section section--tint" aria-labelledby="faq-title">
     <div class="container container--narrow">
       <header class="section__head">
-        <h2 class="section__title" id="faq-title">Поширені запитання</h2>
+        <h2 class="section__title" id="faq-title"><span class="title-icon">{{licon "circle-help"}}</span>Поширені запитання</h2>
       </header>
       <div class="faq">
         {{#each service.faqs}}

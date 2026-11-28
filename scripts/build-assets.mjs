@@ -98,3 +98,21 @@ if (existsSync(ogSrc)) {
 }
 
 console.log('Статичні ресурси зібрано у public/');
+
+// ---------- 5. Спрайт іконок Lucide (лише ті, що використовуються) ----------
+// Використання в шаблонах: {{licon "stethoscope"}}. Новий значок → додати в список і запустити npm run assets.
+const lucideIcons = [
+  'list-checks', 'wallet', 'route', 'stethoscope', 'shield-alert', 'scale', 'circle-help',
+  'badge-check', 'circle-check', 'triangle-alert', 'info', 'activity', 'sparkles', 'arrow-right',
+  'scan-search', 'syringe', 'hand', 'heart-pulse', 'bone', 'dumbbell',
+];
+ensure(pub('icons'));
+const symbols = lucideIcons.map((name) => {
+  const svg = readFileSync(nm('lucide-static', 'icons', `${name}.svg`), 'utf8');
+  const body = svg.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+  return `<symbol id="${name}" viewBox="0 0 24 24">${body.replace(/\s*\n\s*/g, '')}</symbol>`;
+});
+writeFileSync(
+  pub('icons', 'lucide.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg"><!-- Lucide, ISC License -->${symbols.join('')}</svg>`,
+);

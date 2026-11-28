@@ -40,8 +40,15 @@ export class SeedService {
       ]);
       await em.save(Category, categories);
 
-      for (const [index, { faqs, disclaimer, ...rest }] of services.entries()) {
-        await em.save(Service, { ...rest, disclaimer: disclaimer ?? null, sortOrder: index + 1 });
+      for (const [index, { faqs, disclaimer, methods, contraindications, comparison, ...rest }] of services.entries()) {
+        await em.save(Service, {
+          ...rest,
+          methods: methods ?? [],
+          contraindications: contraindications ?? [],
+          comparison: comparison ?? null,
+          disclaimer: disclaimer ?? null,
+          sortOrder: index + 1,
+        });
         await em.save(
           Faq,
           faqs.map((f, i) => ({ ...f, serviceSlug: rest.slug, sortOrder: i + 1 })),
@@ -50,11 +57,12 @@ export class SeedService {
 
       await em.save(
         PriceItem,
-        prices.map((p, i) => ({
+        prices.map(({ services: slugs, ...p }, i) => ({
           ...p,
           priceFrom: p.priceFrom ?? false,
           note: p.note ?? null,
-          serviceSlug: p.serviceSlug ?? null,
+          serviceSlug: slugs?.[0] ?? null,
+          serviceSlugs: slugs ?? [],
           sortOrder: i + 1,
         })),
       );

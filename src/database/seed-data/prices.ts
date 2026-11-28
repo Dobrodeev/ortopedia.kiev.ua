@@ -11,7 +11,8 @@ export interface PriceSeed {
   price: number | null;
   priceFrom?: boolean;
   note?: string;
-  serviceSlug?: string;
+  /** Сторінки послуг, де показується позиція; перша — посилання з /tsiny */
+  services?: string[];
 }
 
 const categoryTitle = (slug: string) => categories.find((c) => c.slug === slug)?.title ?? '';
@@ -39,29 +40,32 @@ export const prices: PriceSeed[] = [
     category: JOINTS,
     name: 'Ін’єкція (блокада) з дипроспаном',
     price: 1500,
-    serviceSlug: 'iniektsii-v-sugloby',
+    services: ['iniektsii-v-sugloby'],
   },
   {
     category: JOINTS,
     name: 'PRP-терапія (плазма, збагачена тромбоцитами)',
     price: 2500,
+    services: ['iniektsii-v-sugloby', 'likuvannia-sportsmeniv'],
   },
   {
     category: JOINTS,
     name: 'Введення препаратів з колагеном у суглоб',
     price: 2000,
+    services: ['iniektsii-v-sugloby'],
   },
   {
     category: JOINTS,
     name: 'Лікування суглоба (1 процедура)',
     price: 4800,
     priceFrom: true,
+    services: ['iniektsii-v-sugloby'],
   },
   {
     category: JOINTS,
     name: 'Пункція суглоба',
     price: 1000,
-    serviceSlug: 'punktsiia-sugloba',
+    services: ['punktsiia-sugloba'],
   },
   {
     category: SPINE,
@@ -73,16 +77,18 @@ export const prices: PriceSeed[] = [
     name: 'Ботулінотерапія',
     price: 10000,
     priceFrom: true,
-    serviceSlug: 'botulinoterapiia-v-ortopedii',
+    services: ['botulinoterapiia-v-ortopedii'],
   },
   {
     category: TRAUMA,
     name: 'Накладання Scotchcast',
     price: 2000,
+    services: ['travmatolohiia'],
   },
   {
     category: TRAUMA,
     name: 'Зняття гіпсу',
     price: 600,
+    services: ['travmatolohiia'],
   },
 ];

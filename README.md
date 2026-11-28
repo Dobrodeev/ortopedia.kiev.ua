@@ -26,10 +26,32 @@ npm start           # http://localhost:3000
 | Файл | Що містить |
 | --- | --- |
 | `site.ts` | контакти, посилання на запис і карту, соцмережі, акція, тексти головної, напрями |
-| `services.ts` | 13 послуг: картка, сторінка, показання, етапи прийому, FAQ, SEO-метадані |
-| `prices.ts` | прайс-лист (`price: null` → «Вартість уточнюйте у адміністратора») |
+| `services.ts` | 13 послуг: картка, сторінка, показання, етапи прийому, методи лікування, протипоказання, порівняння, FAQ, SEO-метадані |
+| `prices.ts` | прайс-лист (`price: null` → «Вартість уточнюйте у адміністратора»); `services: [slug, …]` — на яких сторінках послуг показувати позицію (перша — посилання з `/tsiny`) |
 
 Після змін: `npm run build && npm run seed` (перезаписує контент у базі) і перезапустити сервер.
+
+### Сторінка послуги
+
+Блоки сторінки `/poslugy/:slug` (шаблон `views/pages/service.hbs`):
+
+- якірне меню: Показання · Ціни · Етапи · Методи · Протипоказання · FAQ (пункти без даних приховуються);
+- «Коли варто звернутися» — `problem` + `audience` (8–12 симптомів мовою пацієнта);
+- «Вартість» — позиції з `prices.ts`, прив’язані через `services`, + консультації;
+- «Як проходить прийом» — `steps`; «Методи лікування» — `methods: {title, text}[]`;
+- «Які стани лікуємо» — `conditions`; «Переваги підходу» — `benefits`;
+- «Протипоказання» — `contraindications: string[]`; «Порівняння» — `comparison: {title, text} | null`;
+- FAQ + «Медично перевірено» з датою `site.lastReviewed`.
+
+JSON-LD сторінки (`src/pages/pages.controller.ts`): `MedicalWebPage` (з `reviewedBy`, `lastReviewed`), `Service` з `offers` у гривнях, `FAQPage`, `BreadcrumbList`.
+Медичний контент — YMYL: без обіцянок результату, вигаданих цін, відгуків і сертифікатів.
+
+### Іконки
+
+- **Lucide** (`lucide-static`) — на сторінках послуг. `npm run assets` збирає з потрібних іконок спрайт `public/icons/lucide.svg`.
+  У шаблоні: `{{licon "stethoscope"}}`. Нова іконка — додати назву в список `lucideIcons` у `scripts/build-assets.mjs` і перезапустити `npm run assets`.
+  Перелік назв: https://lucide.dev/icons
+- **Phosphor** (`@phosphor-icons/web`) — решта сайту, клас `ph ph-<назва>`.
 
 Акцію можна вимкнути одним прапорцем: `promo.enabled = false` у `site.ts`.
 
